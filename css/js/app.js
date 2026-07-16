@@ -13,7 +13,15 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+import { getDocs } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
 
+const articlesRef = collection(db, "articles");
+
+getDocs(articlesRef).then((querySnapshot) => {
+    querySnapshot.forEach((doc) => {
+        console.log(doc.data());
+    });
+});
 document.addEventListener("DOMContentLoaded", function(){
 
     const addButton = document.querySelector(".add-button");
