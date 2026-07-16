@@ -13,7 +13,6 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-const analytics = getAnalytics(app);
 
 document.addEventListener("DOMContentLoaded", function(){
 
@@ -113,6 +112,20 @@ article.innerHTML = `
 
 
         container.prepend(article);
+      addDoc(collection(db, "articles"), {
+    title: title,
+    author: author,
+    category: category,
+    type: type,
+    content: content,
+    date: new Date()
+})
+.then(() => {
+    console.log("Article saved in Firebase");
+})
+.catch((error) => {
+    console.error("Error:", error);
+});
         const deleteButton = article.querySelector(".delete-button");
 
 deleteButton.addEventListener("click", function(){
