@@ -1,3 +1,19 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-analytics.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCkyWs07I3RwuegUlFPw_tmEfet6dKWL6Q",
+  authDomain: "wsj-pucpmun.firebaseapp.com",
+  projectId: "wsj-pucpmun",
+  storageBucket: "wsj-pucpmun.firebasestorage.app",
+  messagingSenderId: "277598598378",
+  appId: "1:277598598378:web:a84fcd0dd43b64127a5393",
+  measurementId: "G-BCRJPKC841"
+};
+
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+
 document.addEventListener("DOMContentLoaded", function(){
 
     const addButton = document.querySelector(".add-button");
