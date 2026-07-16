@@ -1,6 +1,6 @@
 console.log("APP JS CARGADO");
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
-import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyCkyWs07I3RwuegUlFPw_tmEfet6dKWL6Q",
   authDomain: "wsj-pucpmun.firebaseapp.com",
