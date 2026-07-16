@@ -16,9 +16,29 @@ const db = getFirestore(app);
 const articlesRef = collection(db, "articles");
 
 getDocs(articlesRef).then((querySnapshot) => {
+
+    const container = document.querySelector("#articles-container");
+
     querySnapshot.forEach((doc) => {
-        console.log(doc.data());
+
+        const articleData = doc.data();
+
+        const article = document.createElement("article");
+
+        article.innerHTML = `
+            <span class="tag">${articleData.type || "ARTICLE"} • ${articleData.category || ""}</span>
+
+            <h3>${articleData.title}</h3>
+
+            <p>${articleData.content}</p>
+
+            <small>By ${articleData.author || "WSJ PUCPMUN Team"}</small>
+        `;
+
+        container.prepend(article);
+
     });
+
 });
 document.addEventListener("DOMContentLoaded", function(){
 
